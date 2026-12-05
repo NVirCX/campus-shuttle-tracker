@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "operators": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true && auth.token.email.matches(/^[^@]+@vitstudent\\.ac\\.in$/)",
+        ".write": false
+      }
+    },
+    "buses": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.matches(/^[^@]+@vitstudent\\.ac\\.in$/)",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && auth.token.email.matches(/^[^@]+@vitstudent\\.ac\\.in$/) && root.child('operators').child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['label', 'lat', 'lng', 'timestamp'])",
+        "label": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "lat": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+        "lng": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+        "heading": { ".validate": "newData.val() === null || (newData.isNumber() && newData.val() >= 0 && newData.val() < 360)" },
+        "speedKph": { ".validate": "newData.val() === null || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 250)" },
+        "accuracyMeters": { ".validate": "newData.val() === null || (newData.isNumber() && newData.val() >= 0)" },
+        "timestamp": { ".validate": "newData.isNumber() && newData.val() > now - 60000 && newData.val() <= now + 60000" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

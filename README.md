@@ -1,6 +1,6 @@
+Roll Number : 26BIT0418
+Name : Neil Virmani
 # Loop — VIT Campus Shuttle Tracker
-
-Task 2 project for the VIT Stellar Web & Tech recruitment round.
 
 Loop has two roles. An approved bus operator can publish the phone's real GPS position while it is on a bus. Students can see live bus positions on Google Maps and request a road route from the closest bus to their phone. Student location is never written to Firebase or shown to other students; it is sent to Google Maps to calculate that route. The road route is a suggested driving route and may differ from the shuttle's fixed campus loop.
 
